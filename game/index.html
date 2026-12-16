@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lantern Atlas — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="masthead">
+    <div id="brand">
+      <h1>The Lantern Atlas</h1>
+      <p id="tagline">Six painted places, two of each. Find every difference before the lantern burns down.</p>
+    </div>
+    <div id="scene-card">
+      <div id="scene-kicker">Scene <span id="scene-number">1</span> of 6</div>
+      <div id="scene-name">Alpine Cable-Car Village</div>
+      <div id="scene-chips" role="tablist" aria-label="Scenes"></div>
+    </div>
+    <div id="counter-card" aria-live="polite">
+      <div id="counter-big"><span id="left-count">7</span><span id="counter-word">LEFT</span></div>
+      <div id="pips" aria-label="Differences found"></div>
+      <div id="found-line"><span id="found-count">0</span> of <span id="total-count">7</span> found</div>
+    </div>
+  </header>
+
+  <section id="statusbar">
+    <div id="timer-wrap">
+      <span id="timer-label">Lantern</span>
+      <div id="timer-track"><div id="timer-fill"></div></div>
+      <span id="timer-text">2:30</span>
+    </div>
+    <div class="stat">Score <strong id="score">0</strong></div>
+    <div class="stat">Streak <strong id="streak">×0</strong></div>
+    <div class="stat">Hints <strong id="hints">3</strong></div>
+    <div id="buttons">
+      <button id="btn-hint" type="button">Hint (H)</button>
+      <button id="btn-pause" type="button">Pause (P)</button>
+      <button id="btn-restart" type="button">Restart (R)</button>
+    </div>
+  </section>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left-wrap">
+      <canvas id="panel-left" width="600" height="450"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel" id="panel-right-wrap">
+      <canvas id="panel-right" width="600" height="450"></canvas>
+      <figcaption>Altered twin — click either picture</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Paused</h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-button" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <p id="message" aria-live="polite">Click a difference in either picture. Gold rings mark what you have found.</p>
+    <p id="controls">Mouse: click a difference &nbsp;·&nbsp; Arrows / WASD: move the reticle &nbsp;·&nbsp; Enter: mark &nbsp;·&nbsp; H: hint &nbsp;·&nbsp; P: pause &nbsp;·&nbsp; R: restart scene &nbsp;·&nbsp; Wrong clicks cost 5 seconds.</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
